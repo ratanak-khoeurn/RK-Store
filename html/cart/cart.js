@@ -129,7 +129,12 @@ let checkOut=()=>{
 let hideCheckOut=()=>{
     modal.style.display="none";
 }
-
+let checkCreditCard=()=>{
+    let creditCard = document.querySelector(".btn_checkout");
+    creditCard.style.display = "block";
+    console.log(93,creditCard);
+    
+}
 // ======= LOGIN ====
 let showLogin=()=>{
     login.style.display="block";
