@@ -195,9 +195,8 @@ let resetInput = () => {
 
 
 // =========== Edit product ============
-let edit = (event) => {
-    btn_dialog.lastElementChild.textContent = "Edit"
-    let index = event.target.parentElement.parentElement.parentElement.dataset.index;
+let editCard = (index) => {
+    btn_dialog.lastElementChild.textContent = "Edit";
 
     document.querySelector("#name").value = all_products[index].title;
     document.querySelector("#more_info").value = all_products[index].description;
@@ -207,7 +206,8 @@ let edit = (event) => {
 
     all_products.splice(index, 1);
     show(dialog_container);
-}
+};
+
 
 // ============ Delete product ============
 let deleteProduct = (event) => {
@@ -220,3 +220,49 @@ let deleteProduct = (event) => {
 // ============ Call function===========
 loadStorge();
 displaySellerProduct();
+let displayProductCards = () => {
+    const cardContainer = document.querySelector(".card_container");
+    cardContainer.innerHTML = ""; // Clear previous content
+
+    for (let index in all_products) {
+        let product = all_products[index];
+
+        let card = document.createElement("div");
+        card.className = "product_card";
+
+        let img = document.createElement("img");
+        img.src = product.url;
+        img.alt = product.title;
+
+        let title = document.createElement("h3");
+        title.textContent = product.title;
+
+        let price = document.createElement("p");
+        price.className = "card_price";
+        price.textContent = "$" + product.price;
+
+        let desc = document.createElement("p");
+        desc.className = "card_desc";
+        desc.textContent = product.description;
+
+        // Action buttons (Edit/Delete)
+        let actionContainer = document.createElement("div");
+        actionContainer.className = "card_actions";
+
+        let editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => editCard(index));
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+            all_products.splice(index, 1);
+            saveData();
+            displayProductCards();
+        });
+
+        actionContainer.append(editBtn, deleteBtn);
+        card.append(img, title, price, desc, actionContainer);
+        cardContainer.appendChild(card);
+    }
+}

@@ -12,22 +12,16 @@
 
     <div class="container">
         <!-- ====NAV BAR====== -->
-        <div class="nav_bar">
-            <div class="nav_left">
-                <img src="img/logo.png" alt="Logo">
-            </div>
-            <div class="nav_right">
-                <ul>
-                    <div class="number"></div>
-                    <li><a href="index.html" class="active">HOME</a></li>
-                    <li><a href="html/store/store.html">STORE</a></li>
-                    <li><a href="html/seller/seller.html">SELLER</a></li>
-                    <li><a href="html/cart/cart.html">CART</a></li>
-                    <li><a href="#" onclick="showLogin()">SIGN UP</a></li>
-                </ul>
-            </div>
-            <i id="light" class="fa fa-toggle-off" onclick="darkMode()"></i>
-        </div>
+        <div id="nav_bar" style="margin-top: 0;"></div>
+        <script>
+            load("/html/navbar/nav.html");
+            function load(url) {
+                req = new XMLHttpRequest();
+                req.open("GET", url, false);
+                req.send(null);
+                document.getElementById("nav_bar").innerHTML = req.responseText;
+            }
+        </script>
 
          <!-- =====Banner====== -->
          <div class="banner">
@@ -281,31 +275,16 @@
         </div>
 
         <!-- ========= Footer ========== -->
-        <footer>
-            <div class="contact_us more">
-                <img src="img/logo.png" alt="Logo" width="100">
-                <p><a href="#">dembo445@gmail.com</a></p>
-                <div class="social_madia">
-                    <i class="fa fa-facebook"></i>
-                    <i class="fa fa-twitter"></i>
-                    <i class="fa fa-instagram"></i>
-                </div>
-            </div>
-            <div class="shop more">
-                <h2>All product</h2>
-                <p><a href="html/store/store.html">Clothes</a></p>
-                <p><a href="html/store/store.html">Shoes</a></p>
-                <p><a href="html/store/store.html">Pants</a></p>
-            </div>
-            <div class="partner more">
-                <h2>Our Partners</h2>
-                <div class="partner_logo">
-                    <a href="https://www.adidas.com/us/blog/932571-adidas-logos-history-and-meaning"><img src="img/addidas.png" alt="" width="50"></a>
-                    <a href="https://www.kickscrew.com/products/air-jordan-1-retro-high-og-brotherhood-555088-706"><img src="img/jordan.png"alt="" width="40"></a>
-                    <a href="https://www.nike.com/il/"><img src="img/nike.png"  alt="" width="50"></a>
-                </div>
-            </div>
-        </footer>
+        <div id="footers" style="margin-top: 11%;"></div>
+        <script>
+            load("./html/footer/footer.html");
+            function load(url) {
+                req = new XMLHttpRequest();
+                req.open("GET", url, false);
+                req.send(null);
+                document.getElementById("footers").innerHTML = req.responseText;
+            }
+        </script>
     </div>
     <div class="container bg2"></div>
 </body>

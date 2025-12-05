@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,13 +9,14 @@
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
+
 <body>
 
     <div class="container bg1">
         <!-- ====NAV BAR====== -->
         <div class="nav_bar">
             <div class="nav_left">
-                <img src="../../img/logo.png" alt="Logo">
+                <img src="../../img/rtk_logo.jpg" alt="Logo">
             </div>
             <div class="nav_right">
                 <ul>
@@ -42,7 +44,7 @@
                         <h1 class="empty">Your Cart is Empty</h1>
                     </tbody>
                 </table>
-    
+
                 <div class="total_price">
                     <div class="total">
                         <p>Total price: <b>600</b></p>
@@ -55,7 +57,7 @@
                 </div>
             </div>
         </div>
-        </div>
+    </div>
 
     <!-- ====== Check out form ===== -->
     <div class="modal">
@@ -99,8 +101,8 @@
         </div>
     </div>
 
-      <!-- ======= Form Login ==== -->
-      <div class="form_container">
+    <!-- ======= Form Login ==== -->
+    <div class="form_container">
         <form action="../store/store.html">
             <h1>SING UP</h1>
             <div class="name">
@@ -120,42 +122,28 @@
             <div class="confirm input">
                 <label for="confirm">Confirm Your Password</label>
                 <input type="password" id="confirm" placeholder="Confirm your password ...">
-            </div>  
+            </div>
             <div class="btn_login input card_button">
                 <button type="button">Create Account</button>
             </div>
             <i class="fa fa-times" style="font-size: 30px;" onclick="hideLogin()"></i>
         </form>
     </div>
-    
 
-     <!-- ========= Footer ========== -->
-     <footer>
-        <div class="contact_us more">
-            <img src="../../img/logo.png" alt="Logo" width="100">
-            <p><a href="#">dembo445@gmail.com</a></p>
-            <div class="social_madia">
-                <i class="fa fa-facebook"></i>
-                <i class="fa fa-twitter"></i>
-                <i class="fa fa-instagram"></i>
-            </div>
-        </div>
-        <div class="shop more">
-            <h2>All product</h2>
-            <p><a href="html/store/store.html">Clothes</a></p>
-            <p><a href="html/store/store.html">Shoes</a></p>
-            <p><a href="html/store/store.html">Pants</a></p>
-        </div>
-        <div class="partner more">
-            <h2>Our Partners</h2>
-            <div class="partner_logo">
-                <a href="https://www.adidas.com/us/blog/932571-adidas-logos-history-and-meaning"><img src="../../img/addidas.png" alt="" width="50"></a>
-                <a href="https://www.kickscrew.com/products/air-jordan-1-retro-high-og-brotherhood-555088-706"><img src="../../img/jordan.png"alt="" width="40"></a>
-                <a href="https://www.nike.com/il/"><img src="../../img/nike.png"  alt="" width="50"></a>
-            </div>
-        </div>
-    </footer>
-    
+
+    <!-- ========= Footer ========== -->
+    <div id="footers" style="margin-top: 11%;"></div>
+    <script>
+        load("../footer/footer.html");
+        function load(url) {
+            req = new XMLHttpRequest();
+            req.open("GET", url, false);
+            req.send(null);
+            document.getElementById("footers").innerHTML = req.responseText;
+        }
+    </script>
+
 </body>
 <script src="cart.js"></script>
+
 </html>
